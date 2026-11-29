@@ -7,6 +7,11 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+# Local experimental datasets and generated split caches
+transformer-pt-analysis-main/Experimental architecture/Experimental sets/Dataset/
+*.Pfam-A.seed
+*.seed.splits.pkl
+*.seed.splits.pkl.tmp
 
 *.pt
 

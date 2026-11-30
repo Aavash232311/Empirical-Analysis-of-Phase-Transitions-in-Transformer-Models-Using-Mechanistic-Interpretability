@@ -29,8 +29,8 @@ class TrainConfig:
 
     batch_size: int = 16
     epochs: int = 100
-    learning_rate: float = 3e-4
-    weight_decay: float = 0.1
+    learning_rate: float = 1e-3
+    weight_decay: float = 0.01
 
     d_model: int = 128
     n_heads: int = 8
@@ -41,6 +41,7 @@ class TrainConfig:
 
     log_every: int = 1
     plot_progress: bool = True
+    plot_every: int = 10
     resume: bool = False
 
     checkpoint_every: int = 25
@@ -315,7 +316,8 @@ def train(model, loaders, cfg, device, optimizer, scaler, start_epoch=0, history
         }])
         if epoch % cfg.pca_every == 0:
             save_embedding_pca(model, epoch, cfg.run_dir)
-        save_curves(history, cfg.run_dir)
+        if epoch % cfg.plot_every == 0 or epoch == cfg.epochs:
+            save_curves(history, cfg.run_dir)
         if epoch % cfg.checkpoint_every == 0:
             torch.save({"epoch": epoch, "model_state_dict": model.state_dict(),
                         "optimizer_state_dict": optimizer.state_dict(),

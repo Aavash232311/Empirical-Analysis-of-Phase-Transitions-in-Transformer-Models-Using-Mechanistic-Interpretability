@@ -20,29 +20,38 @@ from torch.utils.data import DataLoader, Subset
 
 import protein_sequence as data
 
-
 @dataclass
 class TrainConfig:
     seed: int = 0
-    train_sequences: int = 10_000
+
+    train_sequences: int = 50_000
     evaluation_sequences: int = 2_000
+
     batch_size: int = 16
-    epochs: int = 64
+    epochs: int = 100
     learning_rate: float = 3e-4
-    weight_decay: float = 1
-    d_model: int = 64
-    n_heads: int = 4
-    num_layers: int = 2
+    weight_decay: float = 0.1
+
+    d_model: int = 128
+    n_heads: int = 8
+    num_layers: int = 4
     feedforward_dim: int = 512
-    dropout: float = 0.0
-    max_length: int = 512
+    dropout: float = 0.1
+    max_length: int = 256
+
     log_every: int = 1
     plot_progress: bool = True
-    resume: bool = True
+    resume: bool = False
+
     checkpoint_every: int = 25
     pca_every: int = 25
-    run_dir: Path = Path(__file__).parent / "protein_run"
-    checkpoint: Path = Path(__file__).parent / "Checkpoints" / "protein_transformer.pth"
+
+    run_dir: Path = Path(__file__).parent / "protein_run_v3"
+    checkpoint: Path = (
+        Path(__file__).parent
+        / "Checkpoints"
+        / "protein_transformer_v3.pth"
+    )
 
 
 class ProteinTransformer(nn.Module):

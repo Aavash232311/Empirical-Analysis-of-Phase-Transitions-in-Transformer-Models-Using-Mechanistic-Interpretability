@@ -28,15 +28,15 @@ class TrainConfig:
     evaluation_sequences: int = 2_000
 
     batch_size: int = 16
-    epochs: int = 100
-    learning_rate: float = 1e-3
-    weight_decay: float = 0.01
+    epochs: int = 10
+    learning_rate: float = 3e-4
+    weight_decay: float = 0.001
 
     d_model: int = 128
     n_heads: int = 8
     num_layers: int = 4
     feedforward_dim: int = 512
-    dropout: float = 0.1
+    dropout: float = 0.05
     max_length: int = 256
 
     log_every: int = 1

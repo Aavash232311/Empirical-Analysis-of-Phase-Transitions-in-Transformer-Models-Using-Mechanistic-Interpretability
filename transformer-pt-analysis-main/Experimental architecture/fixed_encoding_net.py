@@ -96,7 +96,7 @@ class TrainConfig:
     batch_size: int = 1000
     lr: float = 1e-3
     weight_decay: float = 1        # drives grokking (see diagnostic_metrics.tex §7); LR decay controls oscillations
-    epochs: int = 13500
+    epochs: int = 15000
     train_frac: float = 0.3        # fraction of all p² pairs used for training
     monitor_every: int = 50        # epochs between spectral snapshots (0 = off)
     checkpoint_path: Optional[str] = "Checkpoints/fixed_encoding_25_gen.pth"

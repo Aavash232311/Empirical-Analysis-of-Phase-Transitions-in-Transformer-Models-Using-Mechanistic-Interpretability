@@ -28,7 +28,7 @@ class TrainConfig:
     evaluation_sequences: int = 2_000
 
     batch_size: int = 16
-    epochs: int = 10
+    epochs: int = 5
     learning_rate: float = 3e-4
     weight_decay: float = 0.001
 

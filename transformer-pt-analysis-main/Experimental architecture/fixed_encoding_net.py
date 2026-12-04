@@ -345,7 +345,6 @@ class MinimalTransformer(nn.Module):
         """W_E : FloatTensor [vocab_size, d_model] (detached)."""
         return self.token_embed.weight.detach()
 
-
 # ---------------------------------------------------------------------------
 # Training loop
 # ---------------------------------------------------------------------------

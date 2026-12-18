@@ -53,3 +53,6 @@ env/
 
 # Entropy sampling outputs
 entropy_runs/
+
+# Local generated outputs
+/outputs/

@@ -99,16 +99,16 @@ class TrainConfig:
     """All hyperparameters in one place for easy experimentation."""
     p: int = 113                   # prime modulus; Nanda et al. use 113
     vocab_size: int = p+1          # p + 1: tokens 0..p-1 plus "=" at index p
-    d_model: int = 128
+    d_model: int = 64
     n_heads: int = 4
     num_layers: int = 2
     hidden_mlp: int = 512          # unused in the attention-only model (kept for interface compatibility)
     seq_len: int = 3               # [a, b, =] — Nanda et al. format
     batch_size: int = 1000
     lr: float = 1e-4
-    weight_decay: float = 1.1        # drives grokking (see diagnostic_metrics.tex §7); LR decay controls oscillations
-    epochs: int = 32000
-    train_frac: float = 0.5        # fraction of all p² pairs used for training
+    weight_decay: float = 1.2        # drives grokking (see diagnostic_metrics.tex §7); LR decay controls oscillations
+    epochs: int = 16000
+    train_frac: float = 0.4        # fraction of all p² pairs used for training
     monitor_every: int = 50        # epochs between spectral snapshots (0 = off)
     # Reproducibility: set data_seed=0 and torch_seed=0 to match Nanda et al.'s
     # default Config (seed=0 for pair-split; torch seed is not fixed in his code
@@ -116,7 +116,7 @@ class TrainConfig:
     data_seed: int = 0             # seed for the train/val pair split
     torch_seed: int = 0            # seed for model weight initialization
     checkpoint_path: str | None = str(
-        Path(__file__).resolve().parent / "Checkpoints" / "attn_only.pth"
+        Path(__file__).resolve().parent / "Checkpoints" / "attn_only_reduced_load.pth"
     )
 
 
